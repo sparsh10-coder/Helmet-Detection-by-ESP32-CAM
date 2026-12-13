@@ -1,284 +1,209 @@
-\# AI-Based Helmet Detection System Using ESP32-CAM
+# AI Helmet Detection System Using ESP32-CAM
 
+An AI-powered real-time helmet detection system using **ESP32-CAM, a custom-trained YOLO model, Python, OpenCV, and Flask**. The system identifies whether a person is wearing a helmet and provides visual LED alerts to support road safety monitoring.
 
+## 🚀 Features
 
-An AI-powered real-time helmet detection system integrating ESP32-CAM, a custom-trained YOLO model, Python, OpenCV, and an LED alert mechanism to promote road safety.
+- Real-time image capture using ESP32-CAM over Wi-Fi.
+- Custom-trained YOLO object detection model.
+- Two detection classes:
+  - With Helmet
+  - Without Helmet
+- Bounding boxes and confidence scores.
+- Green LED indication for helmet detection.
+- Red LED indication for no-helmet detection.
+- Flask-based web monitoring dashboard.
+- Python and OpenCV-based image processing.
+- Modular scripts for image collection and dataset utilities.
 
+## 🛠️ Hardware Requirements
 
+- ESP32-CAM module
+- USB-to-TTL programmer (for programming)
+- Green LED
+- Red LED
+- Appropriate current-limiting resistors
+- Wi-Fi network
+- Computer or laptop for running YOLO inference
 
-\## Features
+## 💻 Software Requirements
 
+- Python 3.10 or compatible version
+- Arduino IDE
+- Ultralytics YOLO
+- OpenCV
+- NumPy
+- Flask
 
-
-\- Real-time image capture using ESP32-CAM over Wi-Fi.
-
-\- Custom-trained YOLO model for helmet detection.
-
-\- Two detection classes:
-
-&#x20; - With Helmet
-
-&#x20; - Without Helmet
-
-\- Bounding boxes and confidence scores.
-
-\- Green LED indication for helmet detection.
-
-\- Red LED indication for no-helmet detection.
-
-\- Web-based monitoring dashboard.
-
-\- Python-based computer vision processing.
-
-
-
-\## Hardware Requirements
-
-
-
-\- ESP32-CAM
-
-\- USB-to-TTL programmer (for programming)
-
-\- Green LED
-
-\- Red LED
-
-\- Appropriate current-limiting resistors
-
-\- Wi-Fi network
-
-\- Computer for running the YOLO detection application
-
-
-
-\## Software Requirements
-
-
-
-\- Python 3.10 or compatible version
-
-\- OpenCV
-
-\- NumPy
-
-\- Flask
-
-\- Ultralytics YOLO
-
-\- Arduino IDE
-
-
-
-\## Project Structure
-
-
+## 📁 Project Structure
 
 ```text
-
-Helmet-Detection-ESP32-CAM/
-
-├── app.py
-
-├── live\_helmet.py
-
-├── collect\_images.py
-
-├── start\_dashboard.bat
-
-├── requirements.txt
-
-├── models/
-
-│   └── best.pt
-
-├── scripts/
-
+Helmet-Detection-by-ESP32-CAM/
+│
 ├── assets/
-
+│   └── bus.jpg
+│
+├── models/
+│   └── best.pt
+│
+├── scripts/
+│   ├── check_annotations.py
+│   ├── check_duplicates.py
+│   ├── check_val_classes.py
+│   ├── count_classes.py
+│   ├── prepare_custom.py
+│   ├── prepare_v2.py
+│   ├── test_camera.py
+│   └── view_labels.py
+│
+├── app.py
+├── live_helmet.py
+├── collect_images.py
+├── start_dashboard.bat
+├── requirements.txt
 ├── README.md
-
 └── .gitignore
-
 ```
 
+## ⚙️ Installation
 
-
-\## Installation
-
-
-
-1\. Clone the repository:
-
-
+### 1. Clone the repository
 
 ```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
+git clone https://github.com/sparsh10-coder/Helmet-Detection-by-ESP32-CAM.git
 ```
 
-
-
-2\. Open the project directory:
-
-
+### 2. Navigate to the project directory
 
 ```bash
-
-cd Helmet-Detection-ESP32-CAM
-
+cd Helmet-Detection-by-ESP32-CAM
 ```
 
-
-
-3\. Create a virtual environment:
-
-
+### 3. Create a virtual environment
 
 ```bash
-
 python -m venv venv
-
 ```
 
+### 4. Activate the virtual environment
 
+**Windows PowerShell:**
 
-4\. Activate it:
-
-
-
-Windows:
-
-
-
-```bash
-
-venv\\Scripts\\activate
-
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
-
-
-5\. Install dependencies:
-
-
+### 5. Install dependencies
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
+## 📷 ESP32-CAM Configuration
 
+1. Upload the compatible camera firmware to the ESP32-CAM using Arduino IDE.
+2. Connect the ESP32-CAM and computer to the same Wi-Fi network.
+3. Find the ESP32-CAM IP address using the Arduino Serial Monitor.
+4. Update the ESP32 IP configuration in `app.py` and `live_helmet.py` if required.
 
-\## Configuration
+The default example IP in the Python configuration is:
 
-
-
-Set the ESP32-CAM IP address according to your local Wi-Fi network.
-
-
-
-Default example:
-
-
-
-```text
-
-10.34.214.104
-
+```python
+ESP32_IP = "10.34.214.104"
 ```
 
+**Note:** This is a local network example. Your ESP32-CAM may receive a different IP address.
 
+## ▶️ Run the Project
 
-Make sure the ESP32-CAM and computer are connected to the same accessible network.
+### Option 1: Live Helmet Detection
 
-
-
-\## Run the Dashboard
-
-
+Activate the virtual environment and run:
 
 ```bash
-
-python app.py
-
+python live_helmet.py
 ```
 
+This starts the live camera detection process.
 
+### Option 2: Web Dashboard
 
-Alternatively, run:
+Run:
 
+```bash
+python app.py
+```
 
+Or use the Windows launcher:
+
+```bash
+start_dashboard.bat
+```
+
+Open the local dashboard URL displayed in your terminal, usually:
 
 ```text
-
-start\_dashboard.bat
-
+http://127.0.0.1:5000
 ```
 
+## 🧠 Model Information
 
+The project uses a custom-trained YOLO model with two detection classes:
 
-Open the local dashboard address displayed in the terminal.
+| Class ID | Class Name |
+|---|---|
+| 0 | With Helmet |
+| 1 | Without Helmet |
 
+The trained model file is named `best.pt`.
 
+Expected model location:
 
-\## Model Information
+```text
+models/best.pt
+```
 
+## 🔄 Working Principle
 
+1. ESP32-CAM captures an image.
+2. The image is transferred to the computer over Wi-Fi.
+3. Python receives and processes the image.
+4. The custom YOLO model detects helmet status.
+5. Bounding boxes and confidence scores are generated.
+6. The system sends the corresponding LED alert.
+7. Detection information can be monitored through the web dashboard.
 
-The project uses a custom-trained YOLO model with two classes:
+## 🏙️ Applications
 
+- Smart traffic monitoring prototypes
+- Road safety awareness systems
+- Helmet compliance monitoring demonstrations
+- AI and IoT educational projects
 
+## 🔧 Technologies Used
 
-\- With Helmet
+- Python
+- YOLO
+- OpenCV
+- Flask
+- ESP32-CAM
+- Arduino IDE
+- Computer Vision
+- Deep Learning
+- Internet of Things (IoT)
 
-\- Without Helmet
+## ⚠️ Disclaimer
 
+This project is an educational prototype developed for learning and demonstration purposes. It is not a certified traffic enforcement system and should not be used as the sole basis for real-world safety decisions.
 
+## 👨‍💻 Author
 
-The trained model is stored in `models/best.pt`.
+**Sparsh Singh**
 
+GitHub: [@sparsh10-coder](https://github.com/sparsh10-coder)
 
+Project Repository: [AI Helmet Detection Using ESP32-CAM](https://github.com/sparsh10-coder/Helmet-Detection-by-ESP32-CAM)
 
-\## Applications
+---
 
-
-
-\- Smart traffic monitoring
-
-\- Road safety awareness
-
-\- Helmet compliance monitoring
-
-\- AI and IoT-based safety systems
-
-
-
-\## Technologies Used
-
-
-
-Python | YOLO | OpenCV | Flask | ESP32-CAM | IoT | Computer Vision | Deep Learning
-
-
-
-\## Disclaimer
-
-
-
-This is an educational prototype. Its detection results should not be treated as a replacement for certified traffic enforcement or safety systems.
-
-
-
-\## Author
-
-
-
-Sparsh Singh
-
-
-
-
-
+⭐ If you find this project interesting, consider starring the repository!
