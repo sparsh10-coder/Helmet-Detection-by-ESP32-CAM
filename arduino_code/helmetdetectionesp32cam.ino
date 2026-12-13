@@ -12,8 +12,8 @@
 // 1. WIFI SETTINGS
 // =================================================
 
-const char* ssid = "sparsh";
-const char* password = "Sparsh1234";
+const char* ssid = "YOUR WIFI";
+const char* password = "YOUR PASSWORD";
 
 // =================================================
 // 2. AI THINKER ESP32-CAM - GC2145 CAMERA PINS
