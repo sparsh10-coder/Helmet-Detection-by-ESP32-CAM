@@ -1,3 +1,0 @@
-# Helmet-Detection-by-ESP32-CAM
-Real-Time AI-Based Helmet Detection using ESP32-CAM, Custom YOLO Model, Python, OpenCV &amp; IoT with LED Alert System for Road Safety.
-An AI-powered Smart Helmet Detection System using ESP32-CAM and a custom-trained YOLO model. The system captures real-time images through ESP32-CAM, processes them using a Python-based computer vision application, and detects whether a motorcycle rider is wearing a helmet or not. It provides visual detection with bounding boxes and confidence scores, along with real-time LED alerts — Green LED for helmet detected and Red LED for no helmet detected. Designed to promote road safety through affordable Edge AI and IoT integration.
